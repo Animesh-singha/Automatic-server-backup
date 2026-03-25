@@ -1,0 +1,14 @@
+# Logs
+*.log
+/var/log/server_backup.log
+
+# Configuration
+/etc/backup-system/backup.conf
+
+# Temporary/Cache
+.cache/
+tmp/
+
+# OS files
+.DS_Store
+Thumbs.db

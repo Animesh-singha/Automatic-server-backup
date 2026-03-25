@@ -1,0 +1,85 @@
+# ==============================================================================
+# BACKUP SYSTEM CONFIGURATION
+# ==============================================================================
+
+# --- DIRECTORIES -------------------------------------------------------------
+# Base directory for storing local backups
+BASE_BACKUP_DIR="/var/backups/server_backups"
+
+# Directory containing the website/files to backup
+WEB_DIR="/var/www"
+
+# Log file location
+LOG_FILE="/var/log/server_backup.log"
+
+# Lock file to prevent concurrent runs
+LOCK_FILE="/var/run/server_backup.lock"
+
+# --- RETENTION ---------------------------------------------------------------
+# Number of days to keep local and remote backups
+RETENTION_DAYS=60
+
+# Number of days to keep failed backups for investigation
+FAILED_RETENTION_DAYS=7
+
+# --- CLOUD STORAGE (Rclone) --------------------------------------------------
+# Name of the rclone remote (run 'rclone listremotes' to see available)
+RCLONE_REMOTE="onedrive"
+
+# Destination folder on the remote storage
+DEST_FOLDER="server_backups"
+
+# Number of parallel file transfers
+RCLONE_TRANSFERS=4
+
+# Number of parallel checksum checks
+RCLONE_CHECKERS=8
+
+# Bandwidth limit (e.g. "10M" or empty for unlimited)
+BW_LIMIT=""
+
+# Number of retries for upload
+UPLOAD_RETRIES=3
+
+# Delay between retries in seconds
+UPLOAD_RETRY_DELAY=5
+
+# --- ALERTS & NOTIFICATIONS --------------------------------------------------
+# Email address for alerts (leave empty to disable email)
+ALERT_EMAIL=""
+
+# Send email on successful backup (true/false)
+ENABLE_SUCCESS_EMAIL=true
+
+# Heartbeat URL (e.g., Healthchecks.io) - leave empty to disable
+HEARTBEAT_URL=""
+
+# --- PERFORMANCE & THRESHOLDS ------------------------------------------------
+# Compression level (1-22). Higher = better compression but slower.
+ZSTD_LEVEL=5
+
+# Minimum free disk space required (MB)
+MIN_FREE_SPACE_MB=2048
+
+# Minimum size for a database backup to be considered valid (Bytes)
+MIN_DB_SIZE_BYTES=102400
+
+# Minimum size for the file archive to be considered valid (Bytes)
+MIN_FILES_SIZE_BYTES=51200
+
+# --- FEATURE FLAGS -----------------------------------------------------------
+# Set to 'true' to run without performing actual backup/upload
+DRY_RUN=false
+
+# Verify database backups using pg_restore
+ENABLE_DB_INTEGRITY_TEST=true
+
+# Verify cloud upload using rclone check (slower but more distinct)
+ENABLE_FULL_VERIFICATION=true
+
+# --- VALIDATION SETTINGS -----------------------------------------------------
+# Path to the main backup script (used by validation wrapper)
+BACKUP_SCRIPT_PATH="/usr/local/bin/hybrid_backup"
+
+# Maximum age of the last successful backup in hours (for monitoring)
+MAX_AGE_HOURS=26
